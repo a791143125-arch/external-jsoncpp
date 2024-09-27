@@ -161,6 +161,8 @@ if(BUILD_STATIC_LIBS)
         set_target_properties(${STATIC_LIB} PROPERTIES INSTALL_RPATH "@loader_path/.")
     endif()
 
+    set_target_properties(${STATIC_LIB} PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
     target_compile_features(${STATIC_LIB} PUBLIC ${REQUIRED_FEATURES})
 
     target_include_directories(${STATIC_LIB} PUBLIC
